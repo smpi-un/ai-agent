@@ -1,0 +1,53 @@
+[project]
+name = "aiagent"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "agent-framework>=1.0.0b260107",
+    "agent-framework-devui>=1.0.0b260107",
+    "python-dotenv>=1.2.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.2.2",
+    "ruff>=0.14.4",
+    "pre-commit>=3.7.1",
+]
+
+[tool.ruff]
+# line-length = 88
+line-length = 120
+# 対象ディレクトリをincludeで明示
+include = [
+    "*.py",
+    "tests/**/*.py"
+]
+
+[tool.ruff.format]
+# シングルクォートを使う（デフォルトはダブル）
+quote-style = "double"
+# インデントスタイル（スペースかタブか）
+indent-style = "space"
+# 行末のカンマの扱い（"dynamic", "no-preference", "trailing"）
+skip-magic-trailing-comma = false
+# docstring内のコード例もフォーマットするか
+docstring-code-format = true
+
+[tool.ruff.lint]
+select = [
+    "E",  # pycodestyle errors
+    "W",  # pycodestyle warnings
+    "F",  # Pyflakes
+    "I",  # isort
+    "B",  # flake8-bugbear
+    "C4", # flake8-comprehensions
+    "UP", # pyupgrade
+]
+
+[tool.pytest.ini_options]
+pythonpath = [
+  ".", "src"
+]
